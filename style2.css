@@ -1,0 +1,28 @@
+.stApp{
+    background: linear-gradient(
+        135deg,
+        #0F172A 0%,
+        #111827 40%,
+        #1E293B 100%
+    );
+}
+
+.kpi-card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius:20px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:all .25s ease;
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-8px) scale(1.02);
+
+    box-shadow:
+        0px 10px 30px rgba(31,117,254,.45);
+
+    border:1px solid #74BBFB;
+}
