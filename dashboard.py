@@ -772,8 +772,15 @@ elif page == "Customer Ratings":
                 color_discrete_sequence=px.colors.sequential.Oranges,
             )
 
-            fig = style_chart(fig)
+           fig = style_chart(fig)
+            fig.update_traces(textposition="inside", textinfo="percent+label")
+            fig.update_layout(
+                showlegend=False,
+                uniformtext_minsize=11,
+                uniformtext_mode="hide",
+            )
             st.plotly_chart(fig, use_container_width=True)
+
 
         st.markdown("### Ratings by Restaurant")
 
