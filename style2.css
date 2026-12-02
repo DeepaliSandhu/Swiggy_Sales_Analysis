@@ -1,28 +1,180 @@
-.stApp{
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background: #0b0f19;
+    color: #f5f5f5;
+}
+
+[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #273244;
+}
+
+[data-testid="stSidebar"] * {
+    color: #e5e7eb;
+}
+
+.main-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    color: #9ca3af;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 18px;
+    margin-bottom: 12px;
+}
+
+.kpi-card {
+    background: linear-gradient(135deg, #182235, #111827);
+    border: 1px solid #29364b;
+    border-radius: 15px;
+    padding: 19px;
+    min-height: 125px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+}
+
+.kpi-label {
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.kpi-value {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.kpi-note {
+    color: #f97316;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.insight-card {
+    background: #172235;
+    border-left: 4px solid #f97316;
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: #e5e7eb;
+    font-size: 14px;
+}
+
+.page-tag {
+    display: inline-block;
+    background: #3b2418;
+    color: #fb923c;
+    border: 1px solid #7c3d1b;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+div[data-testid="stMetric"] {
+    background: #172235;
+    border: 1px solid #29364b;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #9ca3af;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #ffffff;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #d1d5db;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #fb923c !important;
+}
+
+hr {
+    border-color: #29364b;
+}
+
+
+
+
+
+
+
+
+/* Interactive KPI Card Animation */
+
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s ease-in-out;
+    background: linear-gradient(135deg, #182235, #111827);
+    border: 1px solid #29364b;
+    border-radius: 15px;
+}
+
+/* Soft light effect */
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
     background: linear-gradient(
-        135deg,
-        #0F172A 0%,
-        #111827 40%,
-        #1E293B 100%
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.09),
+        transparent
     );
+    transition: left 0.6s ease;
 }
 
-.kpi-card{
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
-    border-radius:20px;
-    padding:20px;
-    border:1px solid rgba(255,255,255,.1);
-
-    transition:all .25s ease;
+/* Hover animation */
+.kpi-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: linear-gradient(135deg, #263750, #1c293d);
+    border-color: #ff5200;
+    box-shadow: 0 8px 30px rgba(255, 82, 0, 0.18);
 }
 
-.kpi-card:hover{
-
-    transform:translateY(-8px) scale(1.02);
-
-    box-shadow:
-        0px 10px 30px rgba(31,117,254,.45);
-
-    border:1px solid #74BBFB;
+/* Moving light */
+.kpi-card:hover::before {
+    left: 100%;
 }
+
+/* KPI text animation */
+.kpi-value {
+    transition: color 0.3s ease;
+}
+
+.kpi-card:hover .kpi-value {
+    color: #ff9b66;
+}
+
+
+
